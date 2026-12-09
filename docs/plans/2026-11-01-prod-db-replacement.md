@@ -118,7 +118,7 @@ Expected: CI green. Ethan merges (agent never merges). Task 4 waits for the merg
 No code. Each step: run it, report the result in chat, stop on anything unexpected. **[Ethan]** marks steps he performs.
 
 - [ ] **Step 1 [Ethan]:** Create a new PlanetScale Postgres 16 database in gcp-us-central1 (via the Cloudflare dashboard as today, or PlanetScale). Save the default role's connection string in the password manager exactly as shown.
-- [ ] **Step 2 [Ethan]:** `gh secret set DATABASE_URL --env production -R mellonbot/ac-services-systems` and paste it.
+- [ ] **Step 2 [Ethan]:** `gh secret set DATABASE_URL --env production -R mell0Z-OS/ac-services-systems` and paste it.
 - [ ] **Step 3: Gate.** `gh workflow run db-check.yml --ref main`, then `gh run watch`. Expected: `current_user` = the new role; it is superuser or has CREATEROLE (if `db-check` doesn't print it, Ethan runs `SELECT rolsuper, rolcreaterole, rolbypassrls FROM pg_roles WHERE rolname = current_user` in the PlanetScale console). Record `rolbypassrls`. **If no CREATEROLE: stop and decide with Ethan.**
 - [ ] **Step 4 [Ethan]:** New R2 API token: Object Read & Write, scoped to `ac-media` only. Then from the repo: `wrangler secret put AC_STORAGE_ENDPOINT -c infra/cloudflare/wrangler.jsonc` (value `https://<account-id>.r2.cloudflarestorage.com`), `AC_STORAGE_BUCKET` (`ac-media`), `AC_STORAGE_KEY_ID`, `AC_STORAGE_SECRET` — Ethan pastes the key and secret.
 - [ ] **Step 5: Empty `ac-media`.** List objects and report the count (`wrangler r2 object` / S3 `ListObjectsV2` with the new token); on Ethan's "yes", delete every object, keep the bucket. Re-list: count `0`.
