@@ -8,7 +8,7 @@
 
 **Tech Stack:** Node 24 (TS erasable syntax, relative `.ts` imports), `pg` via `services/gateway/src/db/pg-tx.ts`, node:test, GitHub Actions, wrangler 4, Cloudflare R2, PlanetScale Postgres 16.
 
-**Spec:** `docs/superpowers/specs/2026-11-01-prod-db-replacement-design.md`
+**Spec:** `docs/specs/2026-11-01-prod-db-replacement-design.md`
 
 ## Global Constraints
 

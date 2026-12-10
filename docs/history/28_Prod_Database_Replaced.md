@@ -1,7 +1,7 @@
 # 28 — Production database replaced, photo storage fixed
 
-Date: 2026-11-02. PRs: #199 (prep). Spec: `docs/superpowers/specs/2026-11-01-prod-db-replacement-design.md`.
-Plan: `docs/superpowers/plans/2026-11-01-prod-db-replacement.md`. Runbook: `docs/CLOUDFLARE_PAGES.md`
+Date: 2026-11-02. PRs: #199 (prep). Spec: `docs/specs/2026-11-01-prod-db-replacement-design.md`.
+Plan: `docs/plans/2026-11-01-prod-db-replacement.md`. Runbook: `docs/CLOUDFLARE_PAGES.md`
 → "Replacing the production database".
 
 ## Why
