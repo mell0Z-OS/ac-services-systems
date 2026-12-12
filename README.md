@@ -6,6 +6,10 @@ Eight web surfaces. One gateway. One hierarchy. One backbone.
 
 > Rankine is the network and the contracting entity. Operating firms keep their local names and equity (AC Services DFW is Works No. 1). Structure and marks are generated from `packages/tokens`.
 
+## Status
+
+Live: the front door at https://acservice.systems (Cloudflare Pages project `ac-services-site`, built from this repo's `main`) and the gateway at https://api.acservice.systems (Worker `ac-gateway` running the gateway container, `infra/cloudflare/wrangler.jsonc`). Surface status is in the table below.
+
 ## TL;DR
 
 | What | Status | Principal |
@@ -53,7 +57,7 @@ flowchart TB
     class DB data
 ```
 
-![Architecture diagram](docs/assets/architecture-diagram.svg)
+Last checked: 2026-12-09 against the surface folders in `apps/` and `services/gateway/src/` (`db/unit-of-work.ts`).
 
 ### Key flows
 
@@ -73,6 +77,8 @@ sequenceDiagram
     S0-->>U: Screen update
 ```
 
+Last checked: 2026-12-09 against `services/gateway/src/db/unit-of-work.ts`, `http/routes.ts` (SSE) and `http/refusals.ts` (SQLSTATE → typed refusals).
+
 ## Surfaces at a glance
 
 | ID | Name | Who | Key capability | Status |
@@ -87,17 +93,16 @@ sequenceDiagram
 | **S7** | Vendor Portal | Vendor | Catalogue, POs, shipments, 3-way match, returns | 🟡 Phase 4 |
 | **S8** | Subcontractor Portal | Firm | Roster, documents, work, settlements (ack/dispute) | ✅ |
 
-![Surface status chart](docs/assets/surface-status.svg)
-
-## Current build state (as of late Sept 2026)
+## Current build state (as of 2026-11-02)
 
 - **Foundation** (Steps 0–2): Frame, backbone, S0 shell — complete.
 - **Surface runtime + S2** (Step 3): Hierarchy, contracts, network — complete.
 - **Items 4–11**: S3/S5, S6 (+ site card), S8, S1, S4, S7 (disabled) — complete.
-- **Rev A**: Field-ops reference layout across all surfaces.
+- **Rev A** (late Sept 2026): Field-ops reference layout across all surfaces.
+- **Notes 28–34** (2026-11-01 to 11-02): production database replaced; importer, regions and shift controls; S1 becomes the front door (one sign-in, routed); a technician's job has four states; an S5 front-door shift ends when its tab closes; offline shift entry from the front door to S5; "Marketing" wording retired from the token package.
 - Next: S7 enablement pending partners’ D9 call.
 
-All flows are proven in real browsers against the real gateway. See `docs/history/` for per-item build notes.
+All flows are proven in real browsers against the real gateway. Build notes 22–27 are in `docs/build-notes/`, notes 28–34 in `docs/history/`.
 
 ## Quick start
 
@@ -152,10 +157,12 @@ tools/
 external/           apps outside the workspace (Electron logins app)
 test/               integration tests (see test/README.md)
 infra/              Cloudflare deployment
-docs/               BACKBONE_CONTRACT.md, OPEN_DECISIONS.md, …
+docs/               BACKBONE_CONTRACT.md, OPEN_DECISIONS.md, … (index: docs/README.md)
   generated/        BRAND.md, SURFACES.md (emitted — do not edit)
-  assets/           diagrams
-  history/          per-item build records
+  build-notes/      build records 22–27
+  history/          build records 28–34
+  specs/  plans/    dated design specs and implementation plans
+  critiques/        design critiques of individual screens
 ```
 
 ## Governing principle
@@ -178,12 +185,15 @@ Generated from tokens. Two mechanisms worth knowing:
 - **Accent gate** — tenant colors cannot sit within 30° of state inks.
 - **Brand layer** — house red is fenced the same way; state-bearing surfaces render neutral by default.
 
-## Further reading
+## Docs
 
+- [`docs/README.md`](docs/README.md) — index of everything in `docs/`
 - `docs/BACKBONE_CONTRACT.md` — the interface every block codes against
-- `06_Software_Architecture_Frame.md` — the frame
+- `06_Software_Architecture_Frame.md` — the frame (not in this repo)
 - `docs/generated/BRAND.md` — generated brand guide
-- `docs/history/` — detailed build notes for each item
+- `docs/build-notes/`, `docs/history/` — detailed build notes for each item
+- `docs/CLOUDFLARE_PAGES.md` — Cloudflare deployment runbook; `infra/README.md` — infra layout
+- [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md), [GROK.md](GROK.md), [PRODUCT.md](PRODUCT.md) — agent and product notes
 
 ---
 
